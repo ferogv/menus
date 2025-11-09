@@ -1,61 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# menus
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+Activity 11 — Blade templates: primary layout, menu and shared footer
 
-## About Laravel
+Author: Fernando Gorostieta Vargas
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Project summary
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This small Laravel 7 project demonstrates Blade template inheritance and layout composition. It contains a master layout (primary view) with a top navigation menu and a shared footer. Three independent pages inherit that layout: Home, Photos and Contact. Each page contains distinct, concrete content so the instructor can verify correct inheritance, routing and UI behavior.
 
-## Learning Laravel
+This repository is intentionally minimal and focused on the learning objective: understand how Blade layouts, sections and partials work, how to detect the active route in a view, and how to include a footer across all pages.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Features implemented
 
-## Laravel Sponsors
+- Master layout with navigation and a sticky footer (layout located at `resources/views/layouts/app.blade.php`).
+- Three pages that extend the master layout:
+  - Home (`/`) — project overview and links
+  - Photos (`/photos`) — a gallery of placeholder images
+  - Contact (`/contact`) — contact card and sample (disabled) form
+- Active menu highlighting: the menu visually marks the current section using `request()->routeIs(...)`.
+- Footer partial (author info) is included in the layout and shown on every page.
+- All pages are reachable via named routes and resolved by a simple controller (`MenuController`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+---
 
-### Premium Partners
+## Files of interest
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[OP.GG](https://op.gg)**
+- `routes/web.php` — route definitions for the three pages.
+- `app/Http/Controllers/MenuController.php` — controller that returns the views.
+- `resources/views/layouts/app.blade.php` — master Blade layout (navigation + footer + content @yield).
+- `resources/views/partials/footer.blade.php` — footer partial included by the layout.
+- `resources/views/home.blade.php` — Home page view (extends the layout).
+- `resources/views/photos.blade.php` — Photos page view (extends the layout).
+- `resources/views/contact.blade.php` — Contact page view (extends the layout).
+- `README.md` — this file.
+- `docs/` — (recommended) place screenshots and the submission report here.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation (local, fresh clone)
 
-## Code of Conduct
+1. Clone the repo and enter the folder:
+```bash
+git clone https://github.com/<your-username>/menus.git
+cd menus
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. Install PHP dependencies:
+```bash
+composer install
+```
 
-## Security Vulnerabilities
+3. (Optional) Install frontend dependencies and build assets:
+```bash
+npm install
+npm run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. Copy environment file and generate app key:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+Edit `.env` to configure database credentials if you will use DB-backed features.
 
-## License
+5. Serve the application:
+```bash
+php artisan serve
+```
+Open the URL provided by the command and browse to `/`, `/photos` and `/contact`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Routes and usage
+
+- GET `/` → Home page (route name: `home`)
+- GET `/photos` → Photos gallery (route name: `photos`)
+- GET `/contact` → Contact page (route name: `contact`)
+
+The routes are defined in `routes/web.php` and resolved by `MenuController`.
+
+---
+
+## How Blade inheritance and active highlighting are implemented
+
+- Master layout (`layouts/app.blade.php`) contains the site scaffolding and the navigation menu. It defines a content placeholder with:
+```blade
+@yield('content')
+```
+- Each page view uses:
+```blade
+@extends('layouts.app')
+@section('title', 'Page Title')
+@section('content')
+  <!-- page-specific content -->
+@endsection
+```
+- Active menu highlighting uses Laravel's request helper with named routes:
+```blade
+<a class="nav-link {{ request()->routeIs('photos') ? 'active' : '' }}" href="{{ route('photos') }}">Photos</a>
+```
+This evaluates to `active` on the Photos route and the CSS in the layout applies the highlight style.
+
+- Footer is implemented as a partial (`resources/views/partials/footer.blade.php`) and included once in the layout:
+```blade
+@include('partials.footer')
+```
+Because the footer is in the layout, it appears on every page that extends the layout.
+
+---
+
+## Visual and UX details
+
+- The layout uses a small flexbox CSS rule so the footer sits at the bottom of the viewport when page content is short and is pushed down when content grows.
+- The navigation is responsive (Bootstrap 4) and supports the mobile toggler.
+
+---
