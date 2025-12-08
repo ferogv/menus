@@ -1,121 +1,126 @@
-# menus
+# 🍽️ Menus
+### Activity 11 — Blade templates: primary layout, menu and shared footer
 
-Activity 11 — Blade templates: primary layout, menu and shared footer
-
-Author: Fernando Gorostieta Vargas
-
----
-
-## Project summary
-
-This small Laravel 7 project demonstrates Blade template inheritance and layout composition. It contains a master layout (primary view) with a top navigation menu and a shared footer. Three independent pages inherit that layout: Home, Photos and Contact. Each page contains distinct, concrete content so the instructor can verify correct inheritance, routing and UI behavior.
-
-This repository is intentionally minimal and focused on the learning objective: understand how Blade layouts, sections and partials work, how to detect the active route in a view, and how to include a footer across all pages.
+**Autor:** Fernando Gorostieta Vargas  
 
 ---
 
-## Features implemented
+## 📖 Project summary
 
-- Master layout with navigation and a sticky footer (layout located at `resources/views/layouts/app.blade.php`).
-- Three pages that extend the master layout:
-  - Home (`/`) — project overview and links
-  - Photos (`/photos`) — a gallery of placeholder images
-  - Contact (`/contact`) — contact card and sample (disabled) form
-- Active menu highlighting: the menu visually marks the current section using `request()->routeIs(...)`.
-- Footer partial (author info) is included in the layout and shown on every page.
-- All pages are reachable via named routes and resolved by a simple controller (`MenuController`).
+Este pequeño proyecto en **Laravel 7** demuestra la herencia de plantillas Blade y la composición de layouts.  
+Contiene un layout maestro (vista primaria) con un menú de navegación superior y un footer compartido.  
+Tres páginas independientes heredan ese layout: **Home**, **Photos** y **Contact**.  
+Cada página contiene contenido distinto y concreto para que el instructor pueda verificar la herencia, el enrutamiento y el comportamiento de la UI.
 
----
-
-## Files of interest
-
-- `routes/web.php` — route definitions for the three pages.
-- `app/Http/Controllers/MenuController.php` — controller that returns the views.
-- `resources/views/layouts/app.blade.php` — master Blade layout (navigation + footer + content @yield).
-- `resources/views/partials/footer.blade.php` — footer partial included by the layout.
-- `resources/views/home.blade.php` — Home page view (extends the layout).
-- `resources/views/photos.blade.php` — Photos page view (extends the layout).
-- `resources/views/contact.blade.php` — Contact page view (extends the layout).
-- `README.md` — this file.
-- `docs/` — (recommended) place screenshots and the submission report here.
+El repositorio es intencionalmente minimalista y enfocado en el objetivo de aprendizaje:  
+- Comprender cómo funcionan los layouts, secciones y parciales en Blade.  
+- Detectar la ruta activa en una vista.  
+- Incluir un footer en todas las páginas.  
 
 ---
 
-## Installation (local, fresh clone)
+## ✨ Features implemented
 
-1. Clone the repo and enter the folder:
+- Layout maestro con navegación y footer fijo (`resources/views/layouts/app.blade.php`).  
+- Tres páginas que extienden el layout:
+  - **Home (`/`)** — resumen del proyecto y enlaces.  
+  - **Photos (`/photos`)** — galería de imágenes de ejemplo.  
+  - **Contact (`/contact`)** — tarjeta de contacto y formulario de muestra (deshabilitado).  
+- Resaltado de menú activo usando `request()->routeIs(...)`.  
+- Footer parcial (`resources/views/partials/footer.blade.php`) incluido en el layout y mostrado en todas las páginas.  
+- Todas las páginas accesibles vía rutas nombradas y resueltas por `MenuController`.  
+
+---
+
+## 📂 Files of interest
+
+- `routes/web.php` — definiciones de rutas.  
+- `app/Http/Controllers/MenuController.php` — controlador que retorna las vistas.  
+- `resources/views/layouts/app.blade.php` — layout maestro (navegación + footer + contenido `@yield`).  
+- `resources/views/partials/footer.blade.php` — footer parcial incluido en el layout.  
+- `resources/views/home.blade.php` — vista Home.  
+- `resources/views/photos.blade.php` — vista Photos.  
+- `resources/views/contact.blade.php` — vista Contact.  
+- `README.md` — este archivo.  
+- `docs/` — recomendado para capturas y reporte de entrega.  
+
+---
+
+## ⚙️ Installation (local, fresh clone)
+
+1. Clonar el repositorio y entrar en la carpeta:
 ```bash
 git clone https://github.com/<your-username>/menus.git
 cd menus
 ```
 
-2. Install PHP dependencies:
+2. Instalar dependencias PHP:
 ```bash
 composer install
 ```
 
-3. (Optional) Install frontend dependencies and build assets:
+3. (Opcional) Instalar dependencias frontend y compilar assets:
 ```bash
 npm install
 npm run dev
 ```
 
-4. Copy environment file and generate app key:
+4. Copiar archivo de entorno y generar app key:
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
-Edit `.env` to configure database credentials if you will use DB-backed features.
+Editar `.env` para configurar credenciales de base de datos si se usarán características con DB.
 
-5. Serve the application:
+5. Servir la aplicación:
 ```bash
 php artisan serve
 ```
-Open the URL provided by the command and browse to `/`, `/photos` and `/contact`.
+Abrir la URL que imprime el comando y navegar a `/`, `/photos` y `/contact`.
 
 ---
 
-## Routes and usage
+## 🛣️ Routes and usage
 
-- GET `/` → Home page (route name: `home`)
-- GET `/photos` → Photos gallery (route name: `photos`)
-- GET `/contact` → Contact page (route name: `contact`)
+- **GET `/`** → Home page (route name: `home`)  
+- **GET `/photos`** → Photos gallery (route name: `photos`)  
+- **GET `/contact`** → Contact page (route name: `contact`)  
 
-The routes are defined in `routes/web.php` and resolved by `MenuController`.
+Las rutas están definidas en `routes/web.php` y resueltas por `MenuController`.
 
 ---
 
-## How Blade inheritance and active highlighting are implemented
+## 🧩 How Blade inheritance and active highlighting are implemented
 
-- Master layout (`layouts/app.blade.php`) contains the site scaffolding and the navigation menu. It defines a content placeholder with:
+- Layout maestro (`layouts/app.blade.php`) contiene la estructura y el menú. Define un placeholder de contenido:
 ```blade
 @yield('content')
 ```
-- Each page view uses:
+
+- Cada vista usa:
 ```blade
 @extends('layouts.app')
 @section('title', 'Page Title')
 @section('content')
-  <!-- page-specific content -->
+  <!-- contenido específico de la página -->
 @endsection
 ```
-- Active menu highlighting uses Laravel's request helper with named routes:
+
+- Resaltado de menú activo con helper de Laravel:
 ```blade
 <a class="nav-link {{ request()->routeIs('photos') ? 'active' : '' }}" href="{{ route('photos') }}">Photos</a>
 ```
-This evaluates to `active` on the Photos route and the CSS in the layout applies the highlight style.
 
-- Footer is implemented as a partial (`resources/views/partials/footer.blade.php`) and included once in the layout:
+- Footer implementado como parcial (`resources/views/partials/footer.blade.php`) e incluido en el layout:
 ```blade
 @include('partials.footer')
 ```
-Because the footer is in the layout, it appears on every page that extends the layout.
 
 ---
 
-## Visual and UX details
+## 🎨 Visual and UX details
 
-- The layout uses a small flexbox CSS rule so the footer sits at the bottom of the viewport when page content is short and is pushed down when content grows.
-- The navigation is responsive (Bootstrap 4) and supports the mobile toggler.
+- El layout usa una regla CSS flexbox para que el footer se mantenga al fondo de la ventana cuando el contenido es corto y se empuje hacia abajo cuando crece.  
+- La navegación es responsiva (Bootstrap 4) y soporta el toggler móvil.  
 
 ---
